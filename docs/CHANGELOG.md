@@ -24,6 +24,8 @@ work — keep this file dense and fast to scan.
 - Pictures: `scripts/gen-puzzle-images.mjs` (Gemini image on Vertex AI), all
   1200x900 in `public/puzzles/`. See D-014.
 - Landing: Jigsaw is the featured card; Tidy Up! is a normal card (14 games).
+- The title screen opens with a random picture already picked (not the last
+  one, unfinished ones first), so the first tile isn't always the one played.
 
 ## 2026-11-17 — New game: Tidy Up! (sorting)
 

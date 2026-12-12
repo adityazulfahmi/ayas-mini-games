@@ -31,6 +31,8 @@ export class TitleScene extends Phaser.Scene {
     this.thumbs = [];
     this.chips = [];
     this.save = loadSave();
+    this.save.picture = this.surprise(this.save.picture);
+    storeSave(this.save);
     drawBg(this);
 
     this.add.text(W / 2, 54, 'Jigsaw', {
@@ -59,6 +61,18 @@ export class TitleScene extends Phaser.Scene {
 
     this.paint();
     primaryBtn(this, W / 2, H - 76, 340, 70, "Let's Puzzle!", () => this.play());
+  }
+
+  /**
+   * The picture that is already picked when the title opens: a random one,
+   * never the one from last time, and one Aya has not finished yet while
+   * there still are some. She can still tap any other picture.
+   */
+  private surprise(last: number): number {
+    const others = PICTURES.map((_, i) => i).filter(i => i !== last);
+    const fresh = others.filter(i => this.save.done[i] === 0);
+    const pool = fresh.length ? fresh : others;
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   private play(): void {

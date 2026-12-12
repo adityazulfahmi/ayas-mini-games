@@ -303,6 +303,8 @@ in scene code.
 
 ## D-013 — Landing-page games sorted by 2yo suitability
 
+> Updated 2026-12-12: Jigsaw added as the featured first card; Tidy Up! follows as a normal card.
+>
 > Updated 2026-11-17 (later): Tidy Up! (sorting) added as the featured first card.
 >
 > Updated 2026-11-17: after the per-game rework most games have a no-timer
@@ -358,3 +360,22 @@ three artifacts in sync.
 5. If the decision is later overturned, don't delete the entry — strike
    through the title and add a "**Superseded by D-NNN.**" line so the
    history is preserved.
+
+## D-014 — Jigsaw: piece counts and one picture size
+
+**What.** Every jigsaw picture is 4:3, exactly 1200x900, and the piece counts
+are 4 (2x2), 6 (3x2), 9 (3x3), 12 (4x3) and 24 (6x4). Default is 4.
+
+**Why.** Usual guidance for first jigsaws: age 2 to 3 does 4 to 6 pieces,
+age 3 does 9 to 12, age 4 and up 24. Aya (2½) starts at 4 to 6; 24 is there
+to grow into or to do with a parent. On a 4:3 picture these grids keep pieces
+close to square (ratio 0.89 to 1.33), which are the easiest to recognise and to
+grab. One fixed size means every picture cuts the same way and the board never
+changes layout.
+
+**Rules that follow.** No piece rotation and no timer (both are for older
+children). Pictures must be busy from edge to edge: a piece of plain sky can't
+be placed by a toddler, so the image prompt asks for detail in every corner.
+New pictures go through `scripts/gen-puzzle-images.mjs` so they share the
+style and the size; add the id to `PICTURES` in both the script and
+`src/jigsaw/data.ts`.

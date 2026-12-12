@@ -11,6 +11,20 @@ work — keep this file dense and fast to scan.
 
 ---
 
+## 2026-12-12 — New game: Jigsaw
+
+- `ayas-jigsaw/` / `src/jigsaw/`: a real jigsaw with knobbed pieces. Pick one of
+  12 pictures and a piece count (4, 6, 9, 12, 24), drag pieces from the tray to
+  the board. The board shows the picture in faint grey plus the piece outlines
+  (`GHOST` in `GameScene.ts` sets how faint). Wide catch radius for small hands,
+  wrong drops glide back, a piece dropped wrong twice (or 9 s of nothing) gets
+  its place lit up, 👀 peeks at the finished picture. No timer, no rotation.
+- Pieces are cut at runtime on a 2D canvas (`src/jigsaw/cut.ts`) and added as
+  Phaser canvas textures, so a new cut is made every round.
+- Pictures: `scripts/gen-puzzle-images.mjs` (Gemini image on Vertex AI), all
+  1200x900 in `public/puzzles/`. See D-014.
+- Landing: Jigsaw is the featured card; Tidy Up! is a normal card (14 games).
+
 ## 2026-11-17 — New game: Tidy Up! (sorting)
 
 - `ayas-sort-it/` / `src/sort-it/`: one toy at a time goes into the basket it
